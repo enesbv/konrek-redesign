@@ -1,0 +1,116 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id           Int      @id @default(1)
+  title        String
+  description  String
+  logoUrl      String?
+  email        String?
+  phone        String?
+  address      String?
+  instagramUrl String?
+  facebookUrl  String?
+  linkedinUrl  String?
+  youtubeUrl   String?
+  mapsIframe   String?
+  updatedAt    DateTime @updatedAt
+}
+
+model ProductCategory {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id          String          @id @default(uuid())
+  title       String
+  slug        String          @unique
+  description String?
+  content     String?
+  images      String[]
+  specs       Json?           // technical specifications as key-value pairs
+  categoryId  String
+  category    ProductCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model NewsPost {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  summary     String?
+  content     String
+  coverImage  String?
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Reference {
+  id          String    @id @default(uuid())
+  title       String
+  slug        String    @unique
+  description String?
+  image       String?
+  clientName  String?
+  projectDate DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model SliderItem {
+  id         String   @id @default(uuid())
+  title      String
+  subtitle   String?
+  imageUrl   String
+  buttonText String?
+  buttonUrl  String?
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model CareerApplication {
+  id        String   @id @default(uuid())
+  fullName  String
+  email     String
+  phone     String
+  position  String
+  cvPath    String
+  message   String?
+  createdAt DateTime @default(now())
+}
