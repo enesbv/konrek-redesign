@@ -16,8 +16,8 @@ export default function HomePage() {
           priority
           className="object-cover object-bottom"
         />
-        {/* Soft dark overlay for text contrast on top of sky */}
-        <div className="absolute inset-0 bg-slate-900/10 mix-blend-multiply" />
+        {/* Soft overlay to ensure overall premium color tone */}
+        <div className="absolute inset-0 bg-sky-900/5 mix-blend-multiply" />
       </div>
 
       {/* Main Container */}
@@ -25,17 +25,28 @@ export default function HomePage() {
         
         {/* Hero Section Typography */}
         <div className="max-w-2xl text-left mt-8 mb-12 lg:mt-12 animate-in fade-in slide-in-from-bottom-5 duration-700">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-indigo-950 tracking-tight leading-tight">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#0B1354] tracking-tight leading-tight">
             Hayalinizi gerçeğe <br />
-            <span className="text-blue-700">dönüştürüyoruz</span>
+            <div className="inline-block relative">
+              <span className="text-blue-700">dönüştürüyoruz</span>
+              {/* Floating Thought Bubble Cartoon Graphic */}
+              <div className="absolute left-[calc(100%+0.8rem)] bottom-[30%] hidden md:block select-none pointer-events-none animate-bounce" style={{ animationDuration: '4s' }}>
+                <svg width="55" height="40" viewBox="0 0 60 45" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-md">
+                  {/* Thought bubble cloud */}
+                  <path d="M22 18 C20 18, 18 20, 18 22 C18 23.5, 19 24.8, 20.2 25.4 C19.5 26.5, 19 27.8, 19 29 C19 32.3, 21.7 35, 25 35 L48 35 C52.4 35, 56 31.4, 56 27 C56 22.6, 52.4 19, 48 19 C47.7 19, 47.3 19, 47 19.1 C45.8 15.6, 42.2 13, 38 13 C35.4 13, 33 14, 31.2 15.8 C30 14.7, 28.3 14, 26.5 14 C23.5 14, 22 16, 22 18 Z" fill="white"/>
+                  <circle cx="13" cy="38" r="4.5" fill="white"/>
+                  <circle cx="6" cy="44" r="2.5" fill="white"/>
+                </svg>
+              </div>
+            </div>
           </h1>
-          <p className="mt-4 text-base md:text-lg text-slate-700 font-medium leading-relaxed max-w-md">
+          <p className="mt-4 text-base md:text-lg text-slate-600 font-bold leading-relaxed max-w-md">
             Yenilikçi çözümlerimizle projelerinizi geleceğe taşıyoruz.
           </p>
           <div className="mt-8">
             <Link
               href="/kurumsal"
-              className="inline-flex items-center gap-3 bg-white/90 backdrop-blur-sm border border-slate-200/50 hover:bg-blue-600 hover:text-white text-indigo-950 px-6 py-3.5 rounded-full font-bold shadow-md hover:shadow-lg transition-all duration-300 group hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-3 bg-white text-blue-700 border border-blue-200 hover:bg-blue-600 hover:text-white px-6 py-3.5 rounded-full font-bold shadow-md hover:shadow-lg transition-all duration-200 group hover:scale-105 active:scale-95"
             >
               <span>Daha Fazla Keşfet</span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
@@ -49,14 +60,15 @@ export default function HomePage() {
           {/* Card 1: Neler Yaparız? */}
           <Link
             href="/urunler"
-            className="group relative h-64 bg-gradient-to-br from-blue-600 to-sky-500 rounded-[2rem] p-8 text-white flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="group relative h-64 bg-[#1d70b8] rounded-3xl p-8 text-white flex flex-col justify-between overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           >
             {/* Billboard Mockup Bottom Right */}
-            <div className="absolute right-0 bottom-0 w-1/2 h-36 opacity-90 group-hover:scale-105 transition-transform duration-300 select-none">
+            <div className="absolute right-0 bottom-0 w-1/2 h-36 opacity-95 group-hover:scale-105 transition-transform duration-300 select-none">
               <Image
                 src="/images/card_reklam.png"
                 alt="Reklam Billboard"
                 fill
+                sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-contain object-bottom right-0"
               />
             </div>
@@ -66,7 +78,7 @@ export default function HomePage() {
                 Hayallerinize ulaşmanız için projeler geliştiriyor, çözümler üretiyoruz.
               </p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-blue-600 shadow-md group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#1d70b8] shadow-md group-hover:scale-110 transition-transform">
               <ArrowRight className="w-5 h-5" />
             </div>
           </Link>
@@ -74,7 +86,7 @@ export default function HomePage() {
           {/* Card 2: Referanslar */}
           <Link
             href="/referanslar"
-            className="group relative h-64 bg-gradient-to-br from-pink-700 to-rose-600 rounded-[2rem] p-8 text-white flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="group relative h-64 bg-[#b91c1c] rounded-3xl p-8 text-white flex flex-col justify-between overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           >
             {/* Abstract Overlay Graphic */}
             <div className="absolute right-0 bottom-0 w-[45%] h-[60%] opacity-20 mix-blend-overlay group-hover:scale-110 transition-transform duration-300">
@@ -86,13 +98,13 @@ export default function HomePage() {
                 Çalışmalarımızı ve referans projelerimizi inceleyin.
               </p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-pink-700 shadow-md group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#b91c1c] shadow-md group-hover:scale-110 transition-transform">
               <ArrowRight className="w-5 h-5" />
             </div>
           </Link>
 
           {/* Card 3: Bizden Haberler */}
-          <div className="relative h-64 bg-slate-900/95 backdrop-blur-xs rounded-[2rem] p-8 text-white flex flex-col justify-between overflow-hidden shadow-lg border border-slate-800">
+          <div className="relative h-64 bg-[#131c38] rounded-3xl p-8 text-white flex flex-col justify-between overflow-hidden shadow-md border border-slate-800">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[12px] font-extrabold tracking-widest text-slate-400 block mb-1">BİZDEN HABERLER</span>
@@ -111,7 +123,7 @@ export default function HomePage() {
               <div className="max-w-[70%]">
                 <Link
                   href="/haberler/vaka-stratejik-yonetim"
-                  className="text-sm font-bold hover:text-blue-400 hover:underline transition-colors line-clamp-2 leading-snug"
+                  className="text-sm font-bold hover:text-blue-450 hover:underline transition-colors line-clamp-2 leading-snug"
                 >
                   Vaka: Stratejik Yönetim Hizmetleri...
                 </Link>
@@ -123,7 +135,7 @@ export default function HomePage() {
           {/* Card 4: Bize Ulaşın */}
           <Link
             href="/iletisim"
-            className="group relative h-64 bg-gradient-to-br from-amber-500 to-orange-600 rounded-[2rem] p-8 text-white flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="group relative h-64 bg-[#ea580c] rounded-3xl p-8 text-white flex flex-col justify-between overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           >
             {/* Map illustration Bottom Right */}
             <div className="absolute right-0 bottom-0 w-1/2 h-36 opacity-95 group-hover:scale-105 transition-transform duration-300 select-none">
@@ -131,6 +143,7 @@ export default function HomePage() {
                 src="/images/card_map.png"
                 alt="Harita Konumu"
                 fill
+                sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-contain object-bottom right-0"
               />
             </div>
@@ -140,7 +153,7 @@ export default function HomePage() {
                 İletişim bilgilerimiz, ulaşım ve tüm sorularınız için bize yazın.
               </p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-orange-600 shadow-md group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#ea580c] shadow-md group-hover:scale-110 transition-transform">
               <ArrowRight className="w-5 h-5" />
             </div>
           </Link>
@@ -148,18 +161,19 @@ export default function HomePage() {
           {/* Card 5: Kariyer */}
           <Link
             href="/kariyer"
-            className="group relative h-64 bg-gradient-to-br from-indigo-900 to-purple-800 rounded-[2rem] p-8 text-white flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="group relative h-64 bg-[#522e91] rounded-3xl p-8 text-white flex flex-col justify-between overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           >
-            {/* Silhouette / Abstract Pattern */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-900/40 via-purple-950/20 to-transparent mix-blend-color-burn" />
-            <div className="absolute right-4 bottom-2 w-[40%] h-[50%] opacity-15 bg-white rounded-full blur-3xl group-hover:scale-125 transition-all duration-500" />
-            <div className="relative z-10">
+            {/* Graphic Silhouette */}
+            <div className="absolute right-0 bottom-0 w-[45%] h-[60%] opacity-20 mix-blend-overlay group-hover:scale-110 transition-transform duration-350">
+              <div className="w-full h-full bg-white rotate-12 transform translate-x-12 translate-y-12 rounded-full" />
+            </div>
+            <div>
               <span className="text-[12px] font-extrabold tracking-widest text-indigo-200 block mb-2">KARİYER</span>
               <p className="text-sm font-semibold leading-relaxed max-w-[85%]">
                 Bizimle çalışmak ister misiniz? Açık pozisyonlar ve başvuru süreci hakkında bilgi alın.
               </p>
             </div>
-            <div className="relative z-10 w-10 h-10 rounded-full bg-white flex items-center justify-center text-indigo-700 shadow-md group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#522e91] shadow-md group-hover:scale-110 transition-transform">
               <ArrowRight className="w-5 h-5" />
             </div>
           </Link>
@@ -167,14 +181,15 @@ export default function HomePage() {
           {/* Card 6: Hakkımızda */}
           <Link
             href="/kurumsal"
-            className="group relative h-64 bg-gradient-to-br from-cyan-600 to-teal-700 rounded-[2rem] p-8 text-white flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            className="group relative h-64 bg-[#00a4e4] rounded-3xl p-8 text-white flex flex-col justify-between overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
           >
             {/* Machinery Mockup bottom right */}
-            <div className="absolute right-0 bottom-0 w-1/2 h-36 opacity-85 group-hover:scale-105 transition-transform duration-300 select-none">
+            <div className="absolute right-0 bottom-0 w-1/2 h-36 opacity-95 group-hover:scale-105 transition-transform duration-300 select-none">
               <Image
                 src="/images/card_about.png"
                 alt="Üretim Hakkımızda"
                 fill
+                sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover object-center rounded-tl-3xl border-t border-l border-white/20"
               />
             </div>
@@ -184,7 +199,7 @@ export default function HomePage() {
                 Misyonumuz, vizyonumuz ve değerlerimiz.
               </p>
             </div>
-            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-cyan-600 shadow-md group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#00a4e4] shadow-md group-hover:scale-110 transition-transform">
               <ArrowRight className="w-5 h-5" />
             </div>
           </Link>
